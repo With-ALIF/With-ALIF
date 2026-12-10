@@ -4,6 +4,12 @@
   <!-- <img src="https://github.com/alif982/picture/blob/main/alifcover.jpg?raw=true" width="95%"> -->
 </p>
 
+<h3 align="center">
+  <a href="https://git.io/typing-svg">
+    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&pause=1000&color=F71C1C&center=true&vCenter=true&width=435&lines=Computer+Science+Student;Full+Stack+Developer;Always+Learning..." alt="Typing SVG" />
+  </a>
+</h3>
+
 ##  PROFILE
 
 ```yaml
@@ -13,7 +19,7 @@ Location  :    Rangpur
 Country   :    Bangladesh
 Main Skill:  Web Development & Software Engineering
 Specialties:
-  - Modern Frontend (React / TypeScript)
+  - Modern Frontend (React / JavaScirpt & TypeScript)
   - Full-Stack Web Applications
   - Clean UI/UX & Problem Solving
 Philosophy:  Building user-focused solutions through clean code and continuous learning
@@ -79,9 +85,11 @@ I am an Engineering student with a strong interest in Web Development and Softwa
 
 <p align="center">
   <img src="https://img.shields.io/badge/Total%20Stars-6-yellow?style=for-the-badge&logo=star&logoColor=black" alt="Total Stars" />
-  <img src="https://img.shields.io/badge/Public%20Repos-41-blue?style=for-the-badge&logo=github&logoColor=white" alt="Public Repos" />
+  <!--
+  <img src="https://img.shields.io/badge/Public%20Repos-40-blue?style=for-the-badge&logo=github&logoColor=white" alt="Public Repos" />
   <img src="https://img.shields.io/badge/Followers-13-green?style=for-the-badge&logo=github&logoColor=white" alt="Followers" />
   <img src="https://img.shields.io/badge/Following-7-purple?style=for-the-badge&logo=github&logoColor=white" alt="Following" />
+  -->
 </p>
 
 <!--
@@ -101,46 +109,5 @@ I am an Engineering student with a strong interest in Web Development and Softwa
     <img src="https://github-readme-activity-graph-delta.vercel.app/graph?username=With-ALIF&bg_color=0d1117&color=00ff41&line=2ea043&point=00ff41&area=true&area_color=00ff41&hide_border=true&custom_title=ALIF's%20Contribution%20Graph&title_color=00ff41" alt="Activity Graph" width="100%" />
   </a>
 </p>
-
-<!--
-## Latest Active Projects
-
-<p align="center">
-  <a href="https://github.com/With-ALIF/gaming-hub">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=With-ALIF&repo=gaming-hub&theme=github_dark&hide_border=false&border_radius=8" alt="gaming-hub" width="49%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/With-ALIF/Post-Automation-Bot">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=With-ALIF&repo=Post-Automation-Bot&theme=github_dark&hide_border=false&border_radius=8" alt="Post-Automation-Bot" width="49%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/With-ALIF/telegram-auto-publisher">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=With-ALIF&repo=telegram-auto-publisher&theme=github_dark&hide_border=false&border_radius=8" alt="telegram-auto-publisher" width="49%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/With-ALIF/question-hub">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=With-ALIF&repo=question-hub&theme=github_dark&hide_border=false&border_radius=8" alt="question-hub" width="49%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/With-ALIF/TenderPack">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=With-ALIF&repo=TenderPack&theme=github_dark&hide_border=false&border_radius=8" alt="TenderPack" width="49%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/With-ALIF/aap-pathsala-qb">
-    <img src="https://github-readme-stats.shion.dev/api/pin/?username=With-ALIF&repo=aap-pathsala-qb&theme=github_dark&hide_border=false&border_radius=8" alt="aap-pathsala-qb" width="49%" />
-  </a>
-</p>
-
--->
 
 <!-- END_UPDATE -->

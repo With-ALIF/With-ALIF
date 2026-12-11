@@ -84,7 +84,7 @@ I am an Engineering student with a strong interest in Web Development and Softwa
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Total%20Stars-6-yellow?style=for-the-badge&logo=star&logoColor=black" alt="Total Stars" />
+  <img src="https://img.shields.io/badge/Total%20Stars-7-yellow?style=for-the-badge&logo=star&logoColor=black" alt="Total Stars" />
   <!--
   <img src="https://img.shields.io/badge/Public%20Repos-40-blue?style=for-the-badge&logo=github&logoColor=white" alt="Public Repos" />
   <img src="https://img.shields.io/badge/Followers-13-green?style=for-the-badge&logo=github&logoColor=white" alt="Followers" />

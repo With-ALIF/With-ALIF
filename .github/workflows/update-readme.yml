@@ -2,8 +2,8 @@ name: "Update Profile README and Stats"
 
 on:
   schedule:
-    # Runs every 2 hours to keep stats and graphs fresh
-    - cron: "0 */2 * * *"
+    # Runs once daily at 11:00 PM BST (17:00 UTC)
+    - cron: "0 17 * * *"
   workflow_dispatch:
 
 # Minimum required permissions
@@ -34,6 +34,13 @@ jobs:
       #       dist/github-contribution-grid-snake.svg
       #       dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
+      - name: Update 2026 Live Source Heartbeat SVG
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-heartbeat.js
+
       - name: Update Dynamic README Section
         env:
           GH_USERNAME: ${{ github.repository_owner }}
@@ -42,8 +49,8 @@ jobs:
 
       - name: Commit and Push Changes
         run: |
-          git config --local user.email "alifbrur16@gmail.com"
-          git config --local user.name "With-ALIF"
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ -n "$(git status --porcelain)" ]; then
             echo "Changes detected. Preparing random commit message..."

@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=7F00FF&text=ABDULLAH%20AL%20KHALID&fontColor=ffffff&fontSize=44" width="100%">
-
-  <!-- <img src="https://github.com/alif982/picture/blob/main/alifcover.jpg?raw=true" width="95%"> -->
-</p>
+![Header](assets/header.svg)
 
 <h3 align="center">
   <a href="https://git.io/typing-svg">
@@ -12,18 +8,7 @@
 
 ##  PROFILE
 
-```yaml
-Name      :    Abdullah Al Khalid (Alif)
-Role      :    Engineering Student & Web Developer
-Location  :    Rangpur
-Country   :    Bangladesh
-Main Skill:  Web Development & Software Engineering
-Specialties:
-  - Modern Frontend (React / JavaScirpt & TypeScript)
-  - Full-Stack Web Applications
-  - Clean UI/UX & Problem Solving
-Philosophy:  Building user-focused solutions through clean code and continuous learning
-```
+[![Profile Card](assets/profile-card.svg)](https://github.com/With-ALIF)
 
 ## About Me
 
@@ -46,20 +31,14 @@ I am an Engineering student with a strong interest in Web Development and Softwa
 
 </div>
 
-## 🛠️ Tech Stack
-
-<div align="center">
-
-| Category | Technologies |
-|:---|:---|
-| **💻 Languages** | ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white) ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white) ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white) |
-| **🎨 Frontend** | ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) |
-| **⚙️ Backend & DB** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black) |
-| **🔧 Tools & DevOps** | ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white) |
-
-</div>
+[![Tech Stack](assets/tech-stack.svg)](https://github.com/With-ALIF)
 
 ---
+
+## Live Source Heartbeat
+
+[![Live Source Heartbeat](assets/live-source-heartbeat.svg)](https://github.com/With-ALIF)
+
 
 <!-- START_UPDATE -->
 

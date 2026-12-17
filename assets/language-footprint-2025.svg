@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 392" width="900" height="392" role="img" aria-label="With-ALIF 2025 Language Code Footprint">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7F00FF" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#3fb950" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22" />
+      <stop offset="100%" stop-color="#12171f" />
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="30" y="142" width="840" height="12" rx="6" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="898" height="390" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
+
+  <!-- Subtle Grid Accent Line -->
+  <line x1="30" y1="68" x2="870" y2="68" stroke="#21262d" stroke-width="1" />
+
+  <!-- Header -->
+  <g transform="translate(32, 36)">
+    <circle cx="6" cy="0" r="6" fill="#ff5f56" />
+    <circle cx="26" cy="0" r="6" fill="#ffbd2e" />
+    <circle cx="46" cy="0" r="6" fill="#27c93f" />
+  </g>
+
+  <g transform="translate(98, 40)">
+    <text x="0" y="1" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8">
+      2025 CODE FOOTPRINT • LANGUAGES
+    </text>
+    <text x="0" y="18" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">
+      Exact KB &amp; Language Share Across All 8 Repositories in 2025
+    </text>
+  </g>
+
+  <!-- Right Header Badge -->
+  <g transform="translate(722, 24)">
+    <rect x="0" y="0" width="146" height="28" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <circle cx="16" cy="14" r="3.5" fill="#58a6ff" />
+    <text x="28" y="18" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">
+      @With-ALIF
+    </text>
+  </g>
+
+  <!-- Top KPI Strip (4 pills) -->
+  <g transform="translate(30, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">TOTAL 2025 CODE</text>
+    <text x="14" y="35" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">196.27 KB</text>
+  </g>
+  <g transform="translate(244, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">TOP LANGUAGE</text>
+    <text x="14" y="35" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">HTML (35.76%)</text>
+  </g>
+  <g transform="translate(458, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">2025 REPOSITORIES</text>
+    <text x="14" y="35" fill="#00ff41" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">8 Repositories</text>
+  </g>
+  <g transform="translate(672, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">LANGUAGES USED</text>
+    <text x="14" y="35" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">6 Languages</text>
+  </g>
+
+  <!-- Stacked Proportion Bar (total width = 840) -->
+  <g clip-path="url(#barClip)">
+    <rect x="30" y="142" width="300.4" height="12" fill="#e34c26" />
+    <rect x="330.4" y="142" width="273.3" height="12" fill="#8b949e" />
+    <rect x="603.7" y="142" width="131.6" height="12" fill="#3572A5" />
+    <rect x="735.3" y="142" width="60.6" height="12" fill="#3178c6" />
+    <rect x="795.9" y="142" width="44.7" height="12" fill="#a371f7" />
+    <rect x="840.6" y="142" width="29.4" height="12" fill="#f1e05a" />
+  </g>
+
+  <!-- 3x2 Language Bento Grid -->
+  <!-- Row 1 -->
+  <!-- HTML -->
+  <g transform="translate(30, 172)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#e34c26" />
+    <circle cx="22" cy="24" r="5" fill="#e34c26" />
+    <text x="35" y="28" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">HTML</text>
+    <text x="250" y="28" text-anchor="end" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">35.76%</text>
+    <text x="18" y="50" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">70.18 KB</text>
+    <rect x="18" y="63" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="63" width="83.0" height="5" rx="2.5" fill="#e34c26" />
+  </g>
+
+  <!-- C -->
+  <g transform="translate(316, 172)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#8b949e" />
+    <circle cx="22" cy="24" r="5" fill="#8b949e" />
+    <text x="35" y="28" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">C</text>
+    <text x="250" y="28" text-anchor="end" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">32.54%</text>
+    <text x="18" y="50" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">63.86 KB</text>
+    <rect x="18" y="63" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="63" width="75.5" height="5" rx="2.5" fill="#8b949e" />
+  </g>
+
+  <!-- Python -->
+  <g transform="translate(602, 172)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#3572A5" />
+    <circle cx="22" cy="24" r="5" fill="#3572A5" />
+    <text x="35" y="28" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">Python</text>
+    <text x="250" y="28" text-anchor="end" fill="#79c0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">15.67%</text>
+    <text x="18" y="50" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">30.76 KB</text>
+    <rect x="18" y="63" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="63" width="36.4" height="5" rx="2.5" fill="#3572A5" />
+  </g>
+
+  <!-- Row 2 -->
+  <!-- TypeScript -->
+  <g transform="translate(30, 268)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#3178c6" />
+    <circle cx="22" cy="24" r="5" fill="#3178c6" />
+    <text x="35" y="28" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">TypeScript</text>
+    <text x="250" y="28" text-anchor="end" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">7.22%</text>
+    <text x="18" y="50" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">14.16 KB</text>
+    <rect x="18" y="63" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="63" width="16.8" height="5" rx="2.5" fill="#3178c6" />
+  </g>
+
+  <!-- CSS -->
+  <g transform="translate(316, 268)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#a371f7" />
+    <circle cx="22" cy="24" r="5" fill="#a371f7" />
+    <text x="35" y="28" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">CSS</text>
+    <text x="250" y="28" text-anchor="end" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">5.32%</text>
+    <text x="18" y="50" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">10.45 KB</text>
+    <rect x="18" y="63" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="63" width="12.3" height="5" rx="2.5" fill="#a371f7" />
+  </g>
+
+  <!-- JavaScript -->
+  <g transform="translate(602, 268)">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="#f1e05a" />
+    <circle cx="22" cy="24" r="5" fill="#f1e05a" />
+    <text x="35" y="28" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">JavaScript</text>
+    <text x="250" y="28" text-anchor="end" fill="#f1e05a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">3.49%</text>
+    <text x="18" y="50" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">6.85 KB</text>
+    <rect x="18" y="63" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="63" width="8.1" height="5" rx="2.5" fill="#f1e05a" />
+  </g>
+
+  <!-- Footer -->
+  <text x="30" y="374" fill="#484f58" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5">
+    Exact byte-level sum across all 8 2025 repos • github.com/With-ALIF
+  </text>
+  <text x="870" y="374" text-anchor="end" fill="#484f58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+    YEAR: 2025
+  </text>
+</svg>

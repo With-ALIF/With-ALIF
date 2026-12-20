@@ -6,6 +6,38 @@ const TOKEN = process.env.GITHUB_TOKEN || '';
 const TARGET_YEAR = 2026;
 const SVG_PATH = path.join(__dirname, '..', 'assets', 'live-source-heartbeat.svg');
 const ARCHIVE_SVG_PATH = path.join(__dirname, '..', 'assets', 'archive-summary.svg');
+const LANG_SVG_PATH = path.join(__dirname, '..', 'assets', 'language-footprint.svg');
+
+const LANG_COLORS = {
+  TypeScript: { bar: '#3178c6', text: '#58a6ff' },
+  JavaScript: { bar: '#f1e05a', text: '#f1e05a' },
+  Java: { bar: '#b07219', text: '#e3a857' },
+  PLpgSQL: { bar: '#336790', text: '#79b8ff' },
+  CSS: { bar: '#a371f7', text: '#d2a8ff' },
+  Python: { bar: '#3572A5', text: '#79c0ff' },
+  HTML: { bar: '#e34c26', text: '#ffa198' },
+  C: { bar: '#8b949e', text: '#c9d1d9' },
+  'C++': { bar: '#f34b7d', text: '#ff7b72' },
+  Shell: { bar: '#89e051', text: '#89e051' },
+  Go: { bar: '#00ADD8', text: '#56d4dd' },
+  Rust: { bar: '#dea584', text: '#dea584' },
+};
+
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function formatNumber(num, decimals = 0) {
+  return Number(num).toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
 
 function getDhakaDateParts() {
   const now = new Date();
@@ -364,6 +396,168 @@ function buildArchiveSummarySvg({
 `;
 }
 
+async function fetch2026LanguageStats(repos) {
+  const totals = {};
+  for (const repo of repos) {
+    const langs = await fetchGitHubRest(`repos/${USERNAME}/${repo.name}/languages`);
+    for (const [lang, bytes] of Object.entries(langs)) {
+      totals[lang] = (totals[lang] || 0) + bytes;
+    }
+  }
+  const totalBytes = Object.values(totals).reduce((a, b) => a + b, 0) || 1;
+  const sorted = Object.entries(totals)
+    .sort((a, b) => b[1] - a[1])
+    .map(([lang, bytes]) => ({
+      lang,
+      bytes,
+      kb: bytes / 1024,
+      pct: (bytes / totalBytes) * 100,
+    }));
+
+  return { totalBytes, sorted };
+}
+
+function buildLanguageFootprintSvg({ totalBytes, sorted, reposCount }) {
+  const top9 = sorted.slice(0, 9);
+  const others = sorted.slice(9);
+  const otherKb = others.reduce((acc, item) => acc + item.kb, 0);
+  const otherNames = others.map((item) => escapeXml(item.lang)).join(', ');
+
+  const totalKbStr = `${formatNumber(totalBytes / 1024, 2)} KB`;
+  const totalMbStr = `~${(totalBytes / (1024 * 1024)).toFixed(2)} MB`;
+  const topLang = top9[0]
+    ? `${escapeXml(top9[0].lang)} (${top9[0].pct.toFixed(1)}%)`
+    : 'N/A';
+
+  let barX = 30;
+  const barSegments = top9
+    .map((item, idx) => {
+      const color = (LANG_COLORS[item.lang] || { bar: '#58a6ff' }).bar;
+      const w = idx === top9.length - 1 ? Math.max(0, 870 - barX) : Number(((840 * item.pct) / 100).toFixed(1));
+      const rect = `<rect x="${barX.toFixed(1)}" y="142" width="${w.toFixed(1)}" height="12" fill="${color}" />`;
+      barX += w;
+      return rect;
+    })
+    .join('\n    ');
+
+  const cards = top9
+    .map((item, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const x = 30 + col * 286;
+      const y = 172 + row * 96;
+      const colors = LANG_COLORS[item.lang] || { bar: '#58a6ff', text: '#58a6ff' };
+      const fillWidth = Math.max(2.0, Number(((232 * item.pct) / 100).toFixed(1)));
+      return `  <g transform="translate(${x}, ${y})">
+    <rect x="0" y="0" width="268" height="82" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="24" rx="1.5" fill="${colors.bar}" />
+    <circle cx="22" cy="24" r="5" fill="${colors.bar}" />
+    <text x="35" y="29" fill="#f0f6fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="16" font-weight="700">${escapeXml(item.lang)}</text>
+    <text x="250" y="29" text-anchor="end" fill="${colors.text}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700">${item.pct.toFixed(2)}%</text>
+    <text x="18" y="51" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">${formatNumber(item.kb, 2)} KB</text>
+    <rect x="18" y="64" width="232" height="5" rx="2.5" fill="#21262d" />
+    <rect x="18" y="64" width="${fillWidth}" height="5" rx="2.5" fill="${colors.bar}" />
+  </g>`;
+    })
+    .join('\n\n');
+
+  const footerLeft =
+    others.length > 0
+      ? `+${formatNumber(otherKb, 2)} KB config (${otherNames}) • github.com/${USERNAME}`
+      : `github.com/${USERNAME} • ${TARGET_YEAR} Language Footprint`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 488" width="900" height="488" role="img" aria-label="${USERNAME} ${TARGET_YEAR} Language Code Footprint">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7F00FF" stop-opacity="0.75" />
+      <stop offset="50%" stop-color="#3178c6" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#00ff41" stop-opacity="0.75" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22" />
+      <stop offset="100%" stop-color="#12171f" />
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="30" y="142" width="840" height="12" rx="6" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="898" height="486" rx="14" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="1.5" />
+
+  <!-- Subtle Grid Accent Line -->
+  <line x1="30" y1="68" x2="870" y2="68" stroke="#21262d" stroke-width="1" />
+
+  <!-- Header -->
+  <g transform="translate(32, 36)">
+    <circle cx="6" cy="0" r="6" fill="#ff5f56" />
+    <circle cx="26" cy="0" r="6" fill="#ffbd2e" />
+    <circle cx="46" cy="0" r="6" fill="#27c93f" />
+  </g>
+
+  <g transform="translate(98, 40)">
+    <text x="0" y="1" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8">
+      ${TARGET_YEAR} CODE FOOTPRINT • LANGUAGES
+    </text>
+    <text x="0" y="18" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">
+      Live KB &amp; Language Share Across ${reposCount} Active ${TARGET_YEAR} Repositories
+    </text>
+  </g>
+
+  <!-- Right Header Badge -->
+  <g transform="translate(722, 24)">
+    <rect x="0" y="0" width="146" height="28" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1" />
+    <circle cx="16" cy="14" r="3.5" fill="#58a6ff" />
+    <text x="28" y="18" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">
+      @${USERNAME}
+    </text>
+  </g>
+
+  <!-- Top KPI Strip (4 pills) -->
+  <g transform="translate(30, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">TOTAL ${TARGET_YEAR} CODE</text>
+    <text x="14" y="35" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">${totalKbStr}</text>
+  </g>
+  <g transform="translate(244, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">TOP LANGUAGE</text>
+    <text x="14" y="35" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">${topLang}</text>
+  </g>
+  <g transform="translate(458, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">ACTIVE REPOS</text>
+    <text x="14" y="35" fill="#00ff41" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">${reposCount} Repositories</text>
+  </g>
+  <g transform="translate(672, 82)">
+    <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">FOOTPRINT SIZE</text>
+    <text x="14" y="35" fill="#d2a8ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">${totalMbStr}</text>
+  </g>
+
+  <!-- Stacked Proportion Bar -->
+  <g clip-path="url(#barClip)">
+    ${barSegments}
+  </g>
+
+  <!-- 3x3 Language Bento Grid -->
+${cards}
+
+  <!-- Footer -->
+  <text x="30" y="470" fill="#484f58" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5">
+    ${footerLeft}
+  </text>
+  <text x="870" y="470" text-anchor="end" fill="#484f58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
+    YEAR: ${TARGET_YEAR}
+  </text>
+</svg>
+`;
+}
+
 async function run() {
   const { year, snapshotDate } = getDhakaDateParts();
 
@@ -412,8 +606,16 @@ async function run() {
   });
   fs.writeFileSync(ARCHIVE_SVG_PATH, archiveSvgContent, 'utf-8');
 
+  const langStats = await fetch2026LanguageStats(repos2026);
+  const langSvgContent = buildLanguageFootprintSvg({
+    totalBytes: langStats.totalBytes,
+    sorted: langStats.sorted,
+    reposCount,
+  });
+  fs.writeFileSync(LANG_SVG_PATH, langSvgContent, 'utf-8');
+
   console.log(
-    `[✓] Updated ${SVG_PATH} & ${ARCHIVE_SVG_PATH} -> 2026 Repos: ${reposCount}, Stars: ${starsCount}, Forks: ${forksCount}, Contributions: ${contributionsCount}`
+    `[✓] Updated ${SVG_PATH}, ${ARCHIVE_SVG_PATH} & ${LANG_SVG_PATH} -> 2026 Repos: ${reposCount}, Stars: ${starsCount}, Forks: ${forksCount}, Contributions: ${contributionsCount}`
   );
 }
 

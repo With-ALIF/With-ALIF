@@ -56,7 +56,7 @@ async function run() {
     dynamicContent += `\n## GitHub Stats\n\n`;
     dynamicContent += `<p align="center">\n`;
     dynamicContent += `  <a href="https://github.com/${USERNAME}">\n`;
-    dynamicContent += `    <img src="https://github-readme-stats.shion.dev/api?username=${USERNAME}&show_icons=true&theme=github_dark&hide_border=false&border_radius=8&custom_title=ALIF's%20GitHub%20Stats" alt="ALIF's GitHub Stats" width="49%" />\n`;
+    dynamicContent += `    <img src="https://github-readme-stats.vercel.app/api?username=${USERNAME}&show_icons=true&theme=github_dark&hide_border=false&border_radius=8&custom_title=ALIF's%20GitHub%20Stats" alt="ALIF's GitHub Stats" width="49%" />\n`;
     dynamicContent += `  </a>\n`;
     dynamicContent += `</p>\n\n`;
     dynamicContent += `<p align="center">\n`;
@@ -67,17 +67,8 @@ async function run() {
 
     dynamicContent += `<p align="center">\n`;
     dynamicContent += `  <a href="https://github.com/${USERNAME}">\n`;
-    dynamicContent += `    <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=${USERNAME}&layout=compact&theme=github_dark&hide_border=false&border_radius=8&langs_count=10&hide=nix" alt="Top Languages" width="60%" />\n`;
+    dynamicContent += `    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${USERNAME}&layout=compact&theme=github_dark&hide_border=false&border_radius=8&langs_count=10&hide=nix" alt="Top Languages" width="60%" />\n`;
     dynamicContent += `  </a>\n`;
-    dynamicContent += `</p>\n\n`;
-
-    dynamicContent += `<p align="center">\n`;
-    dynamicContent += `  <img src="https://img.shields.io/badge/Total%20Stars-${totalStars}-yellow?style=for-the-badge&logo=star&logoColor=black" alt="Total Stars" />\n`;
-    dynamicContent += `  <!--\n`;
-    dynamicContent += `  <img src="https://img.shields.io/badge/Public%20Repos-${totalRepos}-blue?style=for-the-badge&logo=github&logoColor=white" alt="Public Repos" />\n`;
-    dynamicContent += `  <img src="https://img.shields.io/badge/Followers-${followers}-green?style=for-the-badge&logo=github&logoColor=white" alt="Followers" />\n`;
-    dynamicContent += `  <img src="https://img.shields.io/badge/Following-${following}-purple?style=for-the-badge&logo=github&logoColor=white" alt="Following" />\n`;
-    dynamicContent += `  -->\n`;
     dynamicContent += `</p>\n\n`;
 
     dynamicContent += `<!--\n`;

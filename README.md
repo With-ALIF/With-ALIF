@@ -46,7 +46,7 @@ I am an Engineering student with a strong interest in Web Development and Softwa
 
 <p align="center">
   <a href="https://github.com/With-ALIF">
-    <img src="https://github-readme-stats.shion.dev/api?username=With-ALIF&show_icons=true&theme=github_dark&hide_border=false&border_radius=8&custom_title=ALIF's%20GitHub%20Stats" alt="ALIF's GitHub Stats" width="49%" />
+    <img src="https://github-readme-stats.vercel.app/api?username=With-ALIF&show_icons=true&theme=github_dark&hide_border=false&border_radius=8&custom_title=ALIF's%20GitHub%20Stats" alt="ALIF's GitHub Stats" width="49%" />
   </a>
 </p>
 
@@ -58,17 +58,8 @@ I am an Engineering student with a strong interest in Web Development and Softwa
 
 <p align="center">
   <a href="https://github.com/With-ALIF">
-    <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=With-ALIF&layout=compact&theme=github_dark&hide_border=false&border_radius=8&langs_count=10&hide=nix" alt="Top Languages" width="60%" />
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=With-ALIF&layout=compact&theme=github_dark&hide_border=false&border_radius=8&langs_count=10&hide=nix" alt="Top Languages" width="60%" />
   </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Total%20Stars-7-yellow?style=for-the-badge&logo=star&logoColor=black" alt="Total Stars" />
-  <!--
-  <img src="https://img.shields.io/badge/Public%20Repos-41-blue?style=for-the-badge&logo=github&logoColor=white" alt="Public Repos" />
-  <img src="https://img.shields.io/badge/Followers-13-green?style=for-the-badge&logo=github&logoColor=white" alt="Followers" />
-  <img src="https://img.shields.io/badge/Following-7-purple?style=for-the-badge&logo=github&logoColor=white" alt="Following" />
-  -->
 </p>
 
 <!--

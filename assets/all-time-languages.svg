@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 245" width="495" height="245" role="img" aria-label="Most Used Languages">
+  <defs>
+    <clipPath id="barClip">
+      <rect x="25" y="60" width="445" height="9" rx="4.5" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Background & Border -->
+  <rect x="0.75" y="0.75" width="493.5" height="243.5" rx="8" fill="#0d1117" stroke="#e6edf3" stroke-width="1" stroke-opacity="0.75" />
+
+  <!-- Title -->
+  <text x="25" y="38" fill="#58a6ff" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
+    Most Used Languages
+  </text>
+
+  <!-- Segmented Progress Bar (width = 445) -->
+  <g clip-path="url(#barClip)">
+    <rect x="25.0" y="60" width="152.7" height="9" fill="#3178c6" />
+    <rect x="177.7" y="60" width="144.9" height="9" fill="#f1e05a" />
+    <rect x="322.6" y="60" width="64.0" height="9" fill="#b07219" />
+    <rect x="386.6" y="60" width="29.7" height="9" fill="#336790" />
+    <rect x="416.3" y="60" width="18.2" height="9" fill="#663399" />
+    <rect x="434.5" y="60" width="15.8" height="9" fill="#3572A5" />
+    <rect x="450.3" y="60" width="10.8" height="9" fill="#e34c26" />
+    <rect x="461.1" y="60" width="8.5" height="9" fill="#555555" />
+    <rect x="469.6" y="60" width="0.5" height="9" fill="#f34b7d" />
+  </g>
+
+  <!-- Left Column (1-5) -->
+  <g transform="translate(25, 96)">
+    <circle cx="5" cy="0" r="5" fill="#3178c6" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">TypeScript 34.31%</text>
+  </g>
+  <g transform="translate(25, 126)">
+    <circle cx="5" cy="0" r="5" fill="#f1e05a" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">JavaScript 32.56%</text>
+  </g>
+  <g transform="translate(25, 156)">
+    <circle cx="5" cy="0" r="5" fill="#b07219" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">Java 14.38%</text>
+  </g>
+  <g transform="translate(25, 186)">
+    <circle cx="5" cy="0" r="5" fill="#336790" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">PLpgSQL 6.67%</text>
+  </g>
+  <g transform="translate(25, 216)">
+    <circle cx="5" cy="0" r="5" fill="#663399" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">CSS 4.08%</text>
+  </g>
+
+  <!-- Right Column (6-10) -->
+  <g transform="translate(260, 96)">
+    <circle cx="5" cy="0" r="5" fill="#3572A5" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">Python 3.54%</text>
+  </g>
+  <g transform="translate(260, 126)">
+    <circle cx="5" cy="0" r="5" fill="#e34c26" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">HTML 2.42%</text>
+  </g>
+  <g transform="translate(260, 156)">
+    <circle cx="5" cy="0" r="5" fill="#555555" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">C 1.90%</text>
+  </g>
+  <g transform="translate(260, 186)">
+    <circle cx="5" cy="0" r="5" fill="#f34b7d" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">C++ 0.12%</text>
+  </g>
+  <g transform="translate(260, 216)">
+    <circle cx="5" cy="0" r="5" fill="#427819" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">Makefile 0.01%</text>
+  </g>
+</svg>

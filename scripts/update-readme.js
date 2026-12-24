@@ -2,55 +2,15 @@ const fs = require('fs');
 const path = require('path');
 
 const USERNAME = process.env.GH_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || 'With-ALIF';
-const TOKEN = process.env.GITHUB_TOKEN || '';
 
 const README_PATH = path.join(__dirname, '..', 'README.md');
 const START_MARKER = '<!-- START_UPDATE -->';
 const END_MARKER = '<!-- END_UPDATE -->';
 
-async function fetchGitHub(endpoint) {
-  const headers = {
-    'Accept': 'application/vnd.github.v3+json',
-    'User-Agent': 'GitHub-Profile-Readme-Updater-Bot',
-  };
-
-  if (TOKEN) {
-    headers['Authorization'] = `Bearer ${TOKEN}`;
-  }
-
-  const response = await fetch(`https://api.github.com/${endpoint}`, { headers });
-  
-  if (!response.ok) {
-    throw new Error(`GitHub API Error: ${response.status} ${response.statusText} on /${endpoint}`);
-  }
-  
-  return await response.json();
-}
-
-/**
- * Main execution function
- */
-async function run() {
+function run() {
   console.log(`[+] Updating README for user: ${USERNAME}`);
 
   try {
-    const user = await fetchGitHub(`users/${USERNAME}`);
-    
-    const repos = await fetchGitHub(`users/${USERNAME}/repos?per_page=100&type=owner&sort=created&direction=desc`);
-
-    const totalStars = repos.reduce((acc, repo) => acc + (repo.stargazers_count || 0), 0);
-    const totalForks = repos.reduce((acc, repo) => acc + (repo.forks_count || 0), 0);
-    const totalRepos = user.public_repos || repos.length;
-    const followers = user.followers || 0;
-    const following = user.following || 0;
-
-    const now = new Date();
-    const formattedDate = now.toLocaleString('en-US', {
-      timeZone: 'Asia/Dhaka',
-      dateStyle: 'full',
-      timeStyle: 'medium',
-    }) + ' (GMT+6)';
-
     let dynamicContent = `\n<!-- START_UPDATE -->\n`;
 
     dynamicContent += `\n## GitHub Stats\n\n`;
@@ -67,18 +27,9 @@ async function run() {
 
     dynamicContent += `<p align="center">\n`;
     dynamicContent += `  <a href="https://github.com/${USERNAME}">\n`;
-    dynamicContent += `    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=${USERNAME}&layout=compact&theme=github_dark&hide_border=false&border_radius=8&langs_count=10&hide=nix" alt="Top Languages" width="60%" />\n`;
+    dynamicContent += `    <img src="assets/all-time-languages.svg" alt="Most Used Languages" width="55%" />\n`;
     dynamicContent += `  </a>\n`;
     dynamicContent += `</p>\n\n`;
-
-    dynamicContent += `<!--\n`;
-    dynamicContent += `## Contribution Activity Snake\n\n`;
-    dynamicContent += `<picture>\n`;
-    dynamicContent += `  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/main/dist/github-contribution-grid-snake-dark.svg">\n`;
-    dynamicContent += `  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/main/dist/github-contribution-grid-snake.svg">\n`;
-    dynamicContent += `  <img alt="GitHub Contribution Snake Animation" src="https://raw.githubusercontent.com/${USERNAME}/${USERNAME}/main/dist/github-contribution-grid-snake.svg" width="100%">\n`;
-    dynamicContent += `</picture>\n`;
-    dynamicContent += `-->\n\n`;
 
     dynamicContent += `## Activity Graph\n\n`;
     dynamicContent += `<p align="center">\n`;
@@ -111,7 +62,6 @@ async function run() {
 
     fs.writeFileSync(README_PATH, updatedReadme, 'utf-8');
     console.log(`[✓] README.md dynamic section updated successfully!`);
-
   } catch (error) {
     console.error(`[X] Error updating README:`, error.message);
     process.exit(1);

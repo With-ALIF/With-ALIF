@@ -58,7 +58,7 @@ I am an Engineering student with a strong interest in Web Development and Softwa
 
 <p align="center">
   <a href="https://github.com/With-ALIF">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=With-ALIF&layout=compact&theme=github_dark&hide_border=false&border_radius=8&langs_count=10&hide=nix" alt="Top Languages" width="60%" />
+    <img src="assets/all-time-languages.svg" alt="Most Used Languages" width="55%" />
   </a>
 </p>
 

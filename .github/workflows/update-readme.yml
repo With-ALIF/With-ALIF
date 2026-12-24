@@ -35,11 +35,16 @@ jobs:
       #       dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
       - name: Update 2026 Live Source Heartbeat SVG
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_USERNAME: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/update-heartbeat.js
+        run: |
+          DAY_BST=$(TZ=Asia/Dhaka date +%u)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$DAY_BST" = "4" ]; then
+            node scripts/update-heartbeat.js
+          else
+            echo "Skipping heartbeat update (runs on manual trigger or Thursday BST)."
+          fi
 
       - name: Update Dynamic README Section
         env:

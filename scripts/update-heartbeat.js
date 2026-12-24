@@ -7,6 +7,7 @@ const TARGET_YEAR = 2026;
 const SVG_PATH = path.join(__dirname, '..', 'assets', 'live-source-heartbeat.svg');
 const ARCHIVE_SVG_PATH = path.join(__dirname, '..', 'assets', 'archive-summary.svg');
 const LANG_SVG_PATH = path.join(__dirname, '..', 'assets', 'language-footprint.svg');
+const ALL_TIME_LANG_SVG_PATH = path.join(__dirname, '..', 'assets', 'all-time-languages.svg');
 
 const LANG_COLORS = {
   TypeScript: { bar: '#3178c6', text: '#58a6ff' },
@@ -21,6 +22,7 @@ const LANG_COLORS = {
   Shell: { bar: '#89e051', text: '#89e051' },
   Go: { bar: '#00ADD8', text: '#56d4dd' },
   Rust: { bar: '#dea584', text: '#dea584' },
+  Makefile: { bar: '#427819', text: '#89e051' },
 };
 
 function escapeXml(str) {
@@ -396,10 +398,9 @@ function buildArchiveSummarySvg({
 `;
 }
 
-async function fetch2026LanguageStats(repos) {
+function aggregateLanguageTotals(repoLangEntries) {
   const totals = {};
-  for (const repo of repos) {
-    const langs = await fetchGitHubRest(`repos/${USERNAME}/${repo.name}/languages`);
+  for (const langs of repoLangEntries) {
     for (const [lang, bytes] of Object.entries(langs)) {
       totals[lang] = (totals[lang] || 0) + bytes;
     }
@@ -417,7 +418,25 @@ async function fetch2026LanguageStats(repos) {
   return { totalBytes, sorted };
 }
 
-function buildLanguageFootprintSvg({ totalBytes, sorted, reposCount }) {
+async function fetchRepoLanguagesMap(repos) {
+  const langMap = new Map();
+  for (const repo of repos) {
+    const langs = await fetchGitHubRest(`repos/${USERNAME}/${repo.name}/languages`);
+    langMap.set(repo.name, langs);
+  }
+  return langMap;
+}
+
+function buildLanguageFootprintSvg({
+  totalBytes,
+  sorted,
+  reposCount,
+  title,
+  subtitle,
+  kpiTotalLabel,
+  kpiReposLabel,
+  footerRight,
+}) {
   const top9 = sorted.slice(0, 9);
   const others = sorted.slice(9);
   const otherKb = others.reduce((acc, item) => acc + item.kb, 0);
@@ -501,10 +520,10 @@ function buildLanguageFootprintSvg({ totalBytes, sorted, reposCount }) {
 
   <g transform="translate(98, 40)">
     <text x="0" y="1" fill="#f0f6fc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8">
-      ${TARGET_YEAR} CODE FOOTPRINT • LANGUAGES
+      ${title}
     </text>
     <text x="0" y="18" fill="#8b949e" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">
-      Live KB &amp; Language Share Across ${reposCount} Active ${TARGET_YEAR} Repositories
+      ${subtitle}
     </text>
   </g>
 
@@ -520,7 +539,7 @@ function buildLanguageFootprintSvg({ totalBytes, sorted, reposCount }) {
   <!-- Top KPI Strip (4 pills) -->
   <g transform="translate(30, 82)">
     <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
-    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">TOTAL ${TARGET_YEAR} CODE</text>
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">${kpiTotalLabel}</text>
     <text x="14" y="35" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">${totalKbStr}</text>
   </g>
   <g transform="translate(244, 82)">
@@ -530,7 +549,7 @@ function buildLanguageFootprintSvg({ totalBytes, sorted, reposCount }) {
   </g>
   <g transform="translate(458, 82)">
     <rect x="0" y="0" width="198" height="44" rx="8" fill="#161b22" stroke="#262c36" stroke-width="1" />
-    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">ACTIVE REPOS</text>
+    <text x="14" y="17" fill="#6e7681" font-family="Segoe UI, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.7">${kpiReposLabel}</text>
     <text x="14" y="35" fill="#00ff41" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">${reposCount} Repositories</text>
   </g>
   <g transform="translate(672, 82)">
@@ -552,8 +571,59 @@ ${cards}
     ${footerLeft}
   </text>
   <text x="870" y="470" text-anchor="end" fill="#484f58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">
-    YEAR: ${TARGET_YEAR}
+    ${footerRight}
   </text>
+</svg>
+`;
+}
+
+function buildCompactMostUsedLanguagesSvg({ sorted }) {
+  const top10 = sorted.slice(0, 10);
+  let barX = 25;
+  const barSegments = top10
+    .map((item, idx) => {
+      const color = (LANG_COLORS[item.lang] || { bar: '#58a6ff' }).bar;
+      const w = idx === top10.length - 1 ? Math.max(0, 470 - barX) : Number(((445 * item.pct) / 100).toFixed(1));
+      const rect = `<rect x="${barX.toFixed(1)}" y="60" width="${w.toFixed(1)}" height="9" fill="${color}" />`;
+      barX += w;
+      return rect;
+    })
+    .join('\n    ');
+
+  const items = top10
+    .map((item, idx) => {
+      const colX = idx < 5 ? 25 : 260;
+      const rowY = 96 + (idx % 5) * 30;
+      const color = (LANG_COLORS[item.lang] || { bar: '#58a6ff' }).bar;
+      return `  <g transform="translate(${colX}, ${rowY})">
+    <circle cx="5" cy="0" r="5" fill="${color}" />
+    <text x="18" y="4.5" fill="#c9d1d9" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="500">${escapeXml(item.lang)} ${item.pct.toFixed(2)}%</text>
+  </g>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 245" width="495" height="245" role="img" aria-label="Most Used Languages">
+  <defs>
+    <clipPath id="barClip">
+      <rect x="25" y="60" width="445" height="9" rx="4.5" />
+    </clipPath>
+  </defs>
+
+  <!-- Card Background & Border -->
+  <rect x="0.75" y="0.75" width="493.5" height="243.5" rx="8" fill="#0d1117" stroke="#e6edf3" stroke-width="1" stroke-opacity="0.75" />
+
+  <!-- Title -->
+  <text x="25" y="38" fill="#58a6ff" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="600">
+    Most Used Languages
+  </text>
+
+  <!-- Segmented Progress Bar -->
+  <g clip-path="url(#barClip)">
+    ${barSegments}
+  </g>
+
+  <!-- 2x5 Language List -->
+${items}
 </svg>
 `;
 }
@@ -606,16 +676,31 @@ async function run() {
   });
   fs.writeFileSync(ARCHIVE_SVG_PATH, archiveSvgContent, 'utf-8');
 
-  const langStats = await fetch2026LanguageStats(repos2026);
+  const repoLangMap = await fetchRepoLanguagesMap(sourceRepos);
+
+  const langStats2026 = aggregateLanguageTotals(
+    repos2026.map((repo) => repoLangMap.get(repo.name) || {})
+  );
   const langSvgContent = buildLanguageFootprintSvg({
-    totalBytes: langStats.totalBytes,
-    sorted: langStats.sorted,
+    totalBytes: langStats2026.totalBytes,
+    sorted: langStats2026.sorted,
     reposCount,
+    title: `${TARGET_YEAR} CODE FOOTPRINT • LANGUAGES`,
+    subtitle: `Live KB &amp; Language Share Across ${reposCount} Active ${TARGET_YEAR} Repositories`,
+    kpiTotalLabel: `TOTAL ${TARGET_YEAR} CODE`,
+    kpiReposLabel: 'ACTIVE REPOS',
+    footerRight: `YEAR: ${TARGET_YEAR}`,
   });
   fs.writeFileSync(LANG_SVG_PATH, langSvgContent, 'utf-8');
 
+  const allTimeStats = aggregateLanguageTotals([...repoLangMap.values()]);
+  const allTimeSvgContent = buildCompactMostUsedLanguagesSvg({
+    sorted: allTimeStats.sorted,
+  });
+  fs.writeFileSync(ALL_TIME_LANG_SVG_PATH, allTimeSvgContent, 'utf-8');
+
   console.log(
-    `[✓] Updated ${SVG_PATH}, ${ARCHIVE_SVG_PATH} & ${LANG_SVG_PATH} -> 2026 Repos: ${reposCount}, Stars: ${starsCount}, Forks: ${forksCount}, Contributions: ${contributionsCount}`
+    `[✓] Updated ${SVG_PATH}, ${ARCHIVE_SVG_PATH}, ${LANG_SVG_PATH} & ${ALL_TIME_LANG_SVG_PATH} -> 2026 Repos: ${reposCount}, All-Time Repos: ${totalRepos}, Contributions: ${contributionsCount}`
   );
 }
 
